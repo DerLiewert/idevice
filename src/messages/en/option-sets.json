@@ -1,0 +1,63 @@
+
+{
+  "header": {
+    "title": "Option Sets",
+    "add": "Add option set"
+  },
+  "viewer": {
+    "searchPlaceholder": "Search option sets by name",
+    "emptySearchItems": "No option sets found for query “{query}”",
+    "emptyItems": "No option sets have been created yet",
+    "deleteSelectedBtn": "Delete selected option sets",
+    "selectedText": "Selected",
+    "cols": {
+      "name_en": "Name (ENG)",
+      "name_uk": "Name (UKR)",
+      "name_ru": "Name (RUS)"
+    },
+    "delete": {
+      "one": {
+        "confirmTitle": "Delete option set?",
+        "confirmDescription": "The option set will be deleted along with all its values. Values of product specifications that use this option set will also be deleted.",
+        "success": "Option set deleted successfully",
+        "error": "Failed to delete option set"
+      },
+      "many": {
+        "confirmTitle": "Delete all selected option sets?",
+        "confirmDescription": "The option sets will be deleted along with all their values. Values of product specifications that use these option sets will also be deleted.",
+        "success": "Option sets deleted successfully",
+        "error": "Failed to delete option sets"
+      }
+    }
+  },
+  "form": {
+    "title": {
+      "add": "Add option set",
+      "edit": "Edit option set"
+    },
+    "fields": {
+      "name": "Option set name",
+      "description": "A short name describing the values contained in the option set.",
+      "en": "ENG",
+      "uk": "UKR",
+      "ru": "RUS"
+    },
+    "confirm": {
+      "add": "Add option set",
+      "edit": "Save changes"
+    }
+  },
+  "toast": {
+    "success": {
+      "add": "Option set added successfully",
+      "edit": "Option set changes saved successfully"
+    },
+    "error": {
+      "add": "Failed to add option set",
+      "edit": "Failed to update option set"
+    }
+  },
+  "validation": {
+    "requiredName": "Option set name is required"
+  }
+}
