@@ -1,8 +1,23 @@
+
 {
   "locale": {
     "en": "ENG",
     "uk": "UKR",
     "ru": "RUS"
   },
-  "dataViewerSelected" : "Selected"
+  "dataViewer": {
+    "selected": "Selected"
+  },
+  "actionDropdown": {
+    "open": "Open actions menu"
+  },
+  "actions": {
+    "add": "Add",
+    "edit": "Edit",
+    "save": "Save",
+    "update": "Update",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  }
 }

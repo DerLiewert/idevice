@@ -1,50 +1,53 @@
-
 {
   "header": {
     "title": "Option Sets",
-    "add": "Add option set"
+    "add": "Add Option Set"
   },
-  "viewer": {
-    "searchPlaceholder": "Search option sets by name",
-    "emptySearchItems": "No option sets found for query “{query}”",
+  "dataViewer": {
     "emptyItems": "No option sets have been created yet",
     "deleteSelectedBtn": "Delete selected option sets",
-    "selectedText": "Selected",
     "cols": {
-      "name_en": "Name (ENG)",
-      "name_uk": "Name (UKR)",
-      "name_ru": "Name (RUS)"
+      "name_en": "Name (English)",
+      "name_uk": "Name (Ukrainian)",
+      "name_ru": "Name (Russian)"
     },
     "delete": {
       "one": {
         "confirmTitle": "Delete option set?",
-        "confirmDescription": "The option set will be deleted along with all its values. Values of product specifications that use this option set will also be deleted.",
+        "confirmDescription": "The option set will be deleted along with all its values. Product specification values that use this option set will also be deleted.",
         "success": "Option set deleted successfully",
         "error": "Failed to delete option set"
       },
       "many": {
         "confirmTitle": "Delete all selected option sets?",
-        "confirmDescription": "The option sets will be deleted along with all their values. Values of product specifications that use these option sets will also be deleted.",
+        "confirmDescription": "The option sets will be deleted along with all their values. Product specification values that use these option sets will also be deleted.",
         "success": "Option sets deleted successfully",
         "error": "Failed to delete option sets"
       }
     }
   },
-  "form": {
+  "dialog": {
     "title": {
-      "add": "Add option set",
-      "edit": "Edit option set"
-    },
-    "fields": {
-      "name": "Option set name",
-      "description": "A short name describing the values contained in the option set.",
-      "en": "ENG",
-      "uk": "UKR",
-      "ru": "RUS"
+      "add": "Add Option Set",
+      "edit": "Edit Option Set"
+    }
+  },
+  "form": {
+    "name": {
+      "title": "Option Set Name",
+      "description": "A short name describing the values contained in this option set",
+      "labels": {
+        "en": "ENG",
+        "uk": "UKR",
+        "ru": "RUS"
+      },
+      "validation": {
+        "required": "Option set name is required"
+      }
     },
     "confirm": {
-      "add": "Add option set",
-      "edit": "Save changes"
+      "add": "Add Option Set",
+      "edit": "Save Changes"
     }
   },
   "toast": {
@@ -53,11 +56,8 @@
       "edit": "Option set changes saved successfully"
     },
     "error": {
-      "add": "Failed to add option set",
-      "edit": "Failed to update option set"
+      "add": "Failed to add option set. Please try again later",
+      "edit": "Failed to update option set. Please try again later"
     }
-  },
-  "validation": {
-    "requiredName": "Option set name is required"
   }
 }

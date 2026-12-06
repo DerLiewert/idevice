@@ -1,0 +1,83 @@
+
+{
+  "header": {
+    "title": "Option Sets",
+    "add": "Add Option"
+  },
+  "dataViewer": {
+    "emptyItems": "This option set is empty",
+    "deleteSelectedBtn": "Delete selected options",
+    "selectedText": "Selected",
+    "cols": {
+      "name_en": "Name (English)",
+      "name_uk": "Name (Ukrainian)",
+      "name_ru": "Name (Russian)",
+      "value": "Value",
+      "hex": "HEX"
+    },
+    "delete": {
+      "one": {
+        "confirmTitle": "Delete option?",
+        "confirmDescription": "Deleting this option will also delete product specification values that use it.",
+        "success": "Option deleted successfully.",
+        "error": "Failed to delete option."
+      },
+      "many": {
+        "confirmTitle": "Delete all selected options?",
+        "confirmDescription": "Deleting these options will also delete product specification values that use them.",
+        "success": "Options deleted successfully.",
+        "error": "Failed to delete selected options."
+      }
+    }
+  },
+  "dialog": {
+    "title": {
+      "add": "Add Option",
+      "edit": "Edit Option"
+    },
+    "description": "All options should follow a consistent format: use either singular or plural forms throughout, or omit grammatical number entirely."
+  },
+  "form": {
+    "name": {
+      "title": "Name",
+      "description": "A clear, user-friendly label",
+      "labels": {
+        "en": "ENG",
+        "uk": "UKR",
+        "ru": "RUS"
+      },
+      "validation": {
+        "required": "Name is required"
+      }
+    },
+    "value": {
+      "label": "Value",
+      "description": "Used on the frontend",
+      "validation": {
+        "required": "This field is required"
+      }
+    },
+    "hex": {
+      "label": "Color",
+      "description": "Used in the UI next to the color name or instead of it",
+      "validation": {
+        "required": "Enter a HEX color code",
+        "invalid": "Invalid HEX color code"
+      }
+    },
+    "confirm": {
+      "add": "Add Option",
+      "edit": "Save Changes"
+    }
+  },
+  "toast": {
+    "success": {
+      "add": "Option added successfully",
+      "edit": "Changes saved successfully"
+    },
+    "error": {
+      "add": "Failed to add option",
+      "edit": "Failed to update option"
+    }
+  }
+}

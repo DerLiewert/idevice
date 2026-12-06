@@ -3,6 +3,6 @@ import { useTranslations } from "next-intl";
 import { createOptionSetSchema } from "../model/schemas";
 
 export function useOptionSetSchema() {
-  const t = useTranslations('OptionSets.validation');
+  const t = useTranslations('OptionSets.form');
   return useMemo(() => createOptionSetSchema(t), [t]);
 }

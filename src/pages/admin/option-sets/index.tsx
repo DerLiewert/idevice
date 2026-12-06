@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Header } from "./ui/option-set-header";
-import { OptionSetsViewer } from "./ui/option-sets-viewer";
-import { getOptionSets } from "@/entities/option-sets/api/get-option-sets";
+import { getOptionSets } from "@/entities/option-sets/api/get";
+import { Header } from "./ui/page-header";
+import { OptionSetsViewer } from "./ui/data-viewer";
 
 export const metadata: Metadata = {
   title: "iDevise | Админ | Справочники",

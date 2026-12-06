@@ -1,13 +1,10 @@
 "use client";
+import { useLocale, useTranslations } from "next-intl";
+import { deleteOptionSet, deleteOptionSets } from "@/entities/option-sets";
+import { type OptionSet } from "@/entities/option-sets";
 import { DataViewer } from "@/shared/ui/data-viewer";
-import { OptionSet } from "@/entities/option-sets/model/types";
-import { getOptionSetColumns } from "./option-set-columns";
-import { OptionSetDialog } from "./option-set-dialog";
-import {
-  deleteOptionSet,
-  deleteOptionSets,
-} from "@/entities/option-sets/api/delete-option-sets";
-import { useTranslations } from "next-intl";
+import { getOptionSetColumns } from "./tabel-columns";
+import { OptionSetDialog } from "./dialog";
 
 type DataViewerProps = {
   className?: string;
@@ -15,17 +12,16 @@ type DataViewerProps = {
 };
 
 export const OptionSetsViewer = ({ items, className }: DataViewerProps) => {
-  const t = useTranslations("OptionSets.viewer");
-  const colsTranslations = useTranslations("OptionSets.viewer.cols");
-  const columns = getOptionSetColumns((key) => colsTranslations(key));
+  const locale = useLocale();
+  const t = useTranslations("OptionSets.dataViewer");
+  const colsTranslations = useTranslations("OptionSets.dataViewer.cols");
+  const columns = getOptionSetColumns((key) => colsTranslations(key), locale);
 
   return (
     <DataViewer<OptionSet>
       className={className}
-      tableClassName="table-fixed"
       items={items}
       columns={columns}
-      getSearchText={(set) => set.name_en}
       deleteOne={deleteOptionSet}
       deleteMany={deleteOptionSets}
       isActionsDisabled={(item) => item.is_system}
@@ -39,8 +35,6 @@ export const OptionSetsViewer = ({ items, className }: DataViewerProps) => {
       )}
 
       texts={{
-        searchPlaceholder: t("searchPlaceholder"),
-        emptySearchItems: (q) => t("emptySearchItems", { query: q }),
         emptyItems: t("emptyItems"),
         deleteSelectedBtn: t("deleteSelectedBtn"),
 

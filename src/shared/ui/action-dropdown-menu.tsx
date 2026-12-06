@@ -7,6 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { useTranslations } from "next-intl";
 
 interface ActionDropdownMenuProps {
   onEdit: () => void;
@@ -18,6 +19,7 @@ export const ActionDropdownMenu = ({
   onEdit,
   onDelete,
 }: ActionDropdownMenuProps) => {
+  const t = useTranslations("Common");
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -25,15 +27,17 @@ export const ActionDropdownMenu = ({
         render={
           <Button variant="ghost" size="icon" className="size-8">
             <MoreHorizontalIcon />
-            <span className="sr-only">Открыть меню действий</span>
+            <span className="sr-only">{t("actionDropdown.open")}</span>
           </Button>
         }
       />
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={onEdit}>Редактировать</DropdownMenuItem>
+      <DropdownMenuContent align="end" >
+        <DropdownMenuItem onClick={onEdit}>
+          {t("actions.edit")}
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onClick={onDelete}>
-          Удалить
+          {t("actions.delete")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

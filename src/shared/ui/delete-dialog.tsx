@@ -12,6 +12,7 @@ import {
   AlertDialogCancel,
   AlertDialog,
 } from "@/shared/ui/alert-dialog";
+import { useTranslations } from "next-intl";
 
 export type DeleteDialogProps = {
   title?: string;
@@ -28,6 +29,7 @@ export const DeleteDialog = ({
   onOpenChange,
   onDelete,
 }: DeleteDialogProps) => {
+  const t = useTranslations('Common.actions')
   const [pending, setPending] = useState(false);
 
   const handleDelete = async () => {
@@ -58,14 +60,14 @@ export const DeleteDialog = ({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel variant="outline" disabled={pending}>
-            Отменить
+            {t("cancel")}
           </AlertDialogCancel>
           <Button
             variant="destructive"
             disabled={pending}
             onClick={handleDelete}
           >
-            Удалить
+            {t("delete")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

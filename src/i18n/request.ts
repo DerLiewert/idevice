@@ -19,6 +19,7 @@ export default getRequestConfig(async ({ locale }) => {
   const messages = {
     OptionSets: (await import(`../messages/${locale}/option-sets.json`))
       .default,
+    Options: (await import(`../messages/${locale}/options.json`)).default,
     Common: (await import(`../messages/${locale}/common.json`)).default,
   };
 

@@ -13,6 +13,9 @@ import {
 import { Checkbox } from "./checkbox";
 import { ActionDropdownMenu } from "./action-dropdown-menu";
 import { cn } from "../lib/utils";
+import { Link } from "@/i18n/navigation";
+
+const defaultIsActionsDisabled = () => false;
 
 export type TableColumn<T> = {
   key: string;
@@ -20,6 +23,7 @@ export type TableColumn<T> = {
   headClassName?: string;
   cellClassName?: string;
   cellContent: (item: T) => ReactNode;
+  cellLinkTo?: (item: T) => string;
 };
 
 type DataTableProps<T extends { id: number }> = {
@@ -45,15 +49,15 @@ export function DataTable<T extends { id: number }>({
   onAllCheckedChange,
   onEdit,
   onDelete,
-  isActionsDisabled = () => false,
+  isActionsDisabled = defaultIsActionsDisabled,
 }: DataTableProps<T>) {
   return (
-    <Table className={className}>
+    <Table className={cn("", className)}>
       {items.length === 0 && <TableCaption>{emptyText}</TableCaption>}
 
       <TableHeader className="sticky top-0 z-20">
         <TableHeaderRow>
-          <TableHead className="sticky left-0 z-10 w-9 max-w-9 min-w-9">
+          <TableHead className="sticky left-0 z-10 w-9 max-w-9 min-w-9 bg-inherit">
             <Checkbox
               className="mx-auto"
               variant="white"
@@ -66,12 +70,12 @@ export function DataTable<T extends { id: number }>({
           </TableHead>
 
           {columns.map((col) => (
-            <TableHead key={col.key} className={col.headClassName}>
+            <TableHead key={col.key} className={cn('',col.headClassName)}>
               {col.headContent}
             </TableHead>
           ))}
 
-          <TableHead className="sticky right-0 z-10 w-14 max-w-14" />
+          <TableHead className="sticky right-0 z-10 w-14 max-w-14 bg-inherit" />
         </TableHeaderRow>
       </TableHeader>
 
@@ -81,7 +85,7 @@ export function DataTable<T extends { id: number }>({
             key={item.id}
             data-state={checkedItems.has(item.id) && "selected"}
           >
-            <TableCell className="sticky left-0">
+            <TableCell className="sticky left-0 bg-inherit">
               <Checkbox
                 className="mx-auto"
                 checked={checkedItems.has(item.id)}
@@ -94,11 +98,20 @@ export function DataTable<T extends { id: number }>({
                 key={col.key}
                 className={cn("overflow-hidden", col.cellClassName)}
               >
-                {col.cellContent(item)}
+                {col.cellLinkTo ? (
+                  <Link
+                    href={col.cellLinkTo(item)}
+                    className="text-link/75 hover:text-link focus:text-link font-medium underline transition-colors"
+                  >
+                    {col.cellContent(item)}
+                  </Link>
+                ) : (
+                  col.cellContent(item)
+                )}
               </TableCell>
             ))}
 
-            <TableCell className="sticky right-0">
+            <TableCell className="sticky right-0 bg-inherit">
               {!isActionsDisabled(item) && (
                 <ActionDropdownMenu
                   onEdit={() => onEdit(item)}

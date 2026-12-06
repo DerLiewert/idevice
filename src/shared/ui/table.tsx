@@ -60,7 +60,10 @@ function TableHeaderRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
-      className={cn("border-border border-b transition-colors", className)}
+      className={cn(
+        "border-border border-b bg-inherit transition-colors",
+        className,
+      )}
       {...props}
     />
   );
@@ -101,9 +104,15 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
       data-slot="table-cell"
-      className={cn("p-3 align-middle whitespace-nowrap", className)}
+      className={cn(
+        "p-3 align-middle", //whitespace-nowrap",
+        className,
+      )}
+
       {...props}
-    />
+    >
+      <div className="line-clamp-4">{props.children}</div>
+    </td>
   );
 }
 

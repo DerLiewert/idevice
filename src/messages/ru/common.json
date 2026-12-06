@@ -4,5 +4,19 @@
     "uk": "УКР",
     "ru": "РУС"
   },
-  "dataViewerSelected": "Выбрано"
+  "dataViewer": {
+    "selected": "Выбрано"
+  },
+  "actionDropdown": {
+    "open": "Открыть меню действий"
+  },
+  "actions": {
+    "add": "Добавить",
+    "edit": "Редактировать",
+    "save": "Сохранить",
+    "update": "Обновить",
+    "confirm": "Подтвердить",
+    "cancel": "Отменить",
+    "delete": "Удалить"
+  }
 }

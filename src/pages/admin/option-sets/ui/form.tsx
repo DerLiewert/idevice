@@ -10,8 +10,8 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { OptionSetFormData } from "@/entities/option-sets/model/schemas";
-import { createOptionSet } from "@/entities/option-sets/api/create-option-set";
-import { updateOptionSet } from "@/entities/option-sets/api/update-option-set";
+import { createOptionSet } from "@/entities/option-sets/api/create";
+import { updateOptionSet } from "@/entities/option-sets/api/update";
 import { useOptionSetSchema } from "@/entities/option-sets/lib/useOptionSetSchema";
 
 import { FormMode } from "@/shared/types/form-mode";
@@ -19,7 +19,6 @@ import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import {
   Field,
-  FieldLegend,
   FieldDescription,
   FieldError,
   FieldSet,
@@ -29,9 +28,9 @@ import {
 import { toast } from "@/shared/ui/toast";
 
 const fields = [
-  { name: "name_en", label: "en" },
-  { name: "name_uk", label: "uk" },
-  { name: "name_ru", label: "ru" },
+  { name: "name_en", locale: "en" },
+  { name: "name_uk", locale: "uk" },
+  { name: "name_ru", locale: "ru" },
 ] as const;
 
 type OptionSetFormProps = {
@@ -61,7 +60,6 @@ export const OptionSetForm = ({
     reset,
     setError,
     formState: { errors },
-    setValue,
   } = useForm<OptionSetFormData>({
     resolver: zodResolver(OptionSetSchema),
     defaultValues: (isEdit && mode.defaultValues) || {
@@ -85,9 +83,9 @@ export const OptionSetForm = ({
         return;
       }
 
-      if (result.fieldErrors) {
-        result.fieldErrors.forEach((error) => {
-          setError(error.field, {
+      if (result.errors) {
+        result.errors.forEach((error) => {
+          setError(error.key, {
             type: "server",
             message: error.code,
           });
@@ -115,12 +113,13 @@ export const OptionSetForm = ({
   return (
     <form onSubmit={handleSubmit(onSubmitHandle)} className={className}>
       <FieldSet className="mb-5">
-        <FieldLegend> {formTranslate("fields.name")}</FieldLegend>
-        <FieldDescription>
-          {formTranslate("fields.description")}
-        </FieldDescription>
+        <div className="mb-2">
+          <p className="text-sm font-medium">{formTranslate("name.title")}</p>
+          <FieldDescription>{formTranslate("name.description")}</FieldDescription>
+        </div>
+
         <FieldGroup>
-          {fields.map(({ name, label }) => (
+          {fields.map(({ name, locale }) => (
             <Controller
               key={name}
               name={name}
@@ -128,7 +127,7 @@ export const OptionSetForm = ({
               render={({ field, fieldState }) => (
                 <Field className="grid grid-cols-[40px_1fr]">
                   <FieldLabel className="uppercase">
-                    {formTranslate(`fields.${label}`)}
+                    {formTranslate(`name.labels.${locale}`)}
                   </FieldLabel>
                   <Input
                     type="text"
@@ -153,7 +152,7 @@ export const OptionSetForm = ({
 
       <div className="flex flex-wrap justify-end">
         <Button className="min-w-60" size="lg" type="submit">
-          {formTranslate(isEdit ? "confirm.add" : "confirm.edit")}
+          {formTranslate(isEdit ? "confirm.edit" : "confirm.add")}
         </Button>
       </div>
     </form>

@@ -52,6 +52,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-link: var(--link);
 
   /* Radius */
   --radius-sm: calc(var(--radius) * 0.6);
@@ -106,6 +107,7 @@
   --border: oklch(0.91 0.012 145);
   --input: oklch(0.91 0.012 145);
   --ring: oklch(0.6 0.14 150);
+  --link: oklch(39.958% 0.2625 264.21);
 
   /* Charts */
   --chart-1: oklch(0.6 0.14 150);
@@ -192,6 +194,8 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.7 0.14 150);
+  --link: oklch(79.207% 0.10582 258.32);
+  /* --link: oklch(60.018% 0.22403 281.887); */
 
   /* Charts */
   --chart-1: oklch(0.7 0.14 150);

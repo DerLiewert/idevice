@@ -1,6 +1,6 @@
 "use client";
 
-import { OptionSet } from "@/entities/option-sets/model/types";
+import { Option } from "@/entities/options/model/types";
 import { FormMode } from "@/shared/types/form-mode";
 import {
   DialogContent,
@@ -9,24 +9,26 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 
-import { OptionSetForm } from "./option-set-form";
 import { useTranslations } from "next-intl";
+import { OptionsForm } from "./form";
 
-type OptionSetDialogProps = {
+type OptionsDialogProps = {
+  optionSetId: number;
   isOpen?: boolean;
-  mode?: FormMode<{ item: OptionSet }>;
+  mode?: FormMode<{ item: Option }>;
   onClose: () => void;
   onSuccess?: () => void;
 };
 
-export const OptionSetDialog = ({
+export const OptionsDialog = ({
+  optionSetId,
   mode = { type: "add" },
   isOpen = false,
   onClose,
   onSuccess,
-}: OptionSetDialogProps) => {
+}: OptionsDialogProps) => {
   const isEdit = mode.type === "edit";
-  const t = useTranslations("OptionSets.form");
+  const t = useTranslations("Options.dialog");
 
   return (
     <Dialog
@@ -38,13 +40,14 @@ export const OptionSetDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="text-xl">
-            {t(isEdit ? "title.add" : "title.edit")}
+            {t(isEdit ? "title.edit" : "title.add")}
           </DialogTitle>
         </DialogHeader>
 
         {isEdit ? (
-          <OptionSetForm
+          <OptionsForm
             key={mode.item.id}
+            optionSetId={optionSetId}
             mode={{
               type: mode.type,
               id: mode.item.id,
@@ -53,7 +56,7 @@ export const OptionSetDialog = ({
             onSuccess={onSuccess}
           />
         ) : (
-          <OptionSetForm key="new" onSuccess={onSuccess} />
+          <OptionsForm key="new" optionSetId={optionSetId} onSuccess={onSuccess} />
         )}
       </DialogContent>
     </Dialog>

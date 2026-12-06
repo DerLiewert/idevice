@@ -5,11 +5,6 @@ import {
   OptionSetCreateResponse,
 } from "../model/types";
 
-/**
- * Creates an option set.
- * All fields are required.
- */
-
 export async function createOptionSet(
   payload: OptionSetCreatePayload,
 ): Promise<OptionSetCreateResponse> {
@@ -22,7 +17,7 @@ export async function createOptionSet(
   if (error) {
     return {
       data: null,
-      fieldErrors: null,
+      errors: null,
       error: { code: "DATABASE_ERROR" },
     };
   }

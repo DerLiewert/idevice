@@ -5,11 +5,6 @@ import {
   OptionSetUpdateResponse,
 } from "../model/types";
 
-/**
- * Updates an option set.
- * Only provided fields are updated.
- */
-
 export async function updateOptionSet(
   id: number,
   payload: OptionSetUpdatePayload,
@@ -24,7 +19,7 @@ export async function updateOptionSet(
   if (error) {
     return {
       data: null,
-      fieldErrors: null,
+      errors: null,
       error: { code: "DATABASE_ERROR" },
     };
   }

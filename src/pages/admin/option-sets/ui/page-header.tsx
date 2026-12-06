@@ -1,9 +1,9 @@
 "use client";
-import { Button } from "@/shared/ui/button";
 import { useState } from "react";
-import { cn } from "@/shared/lib/utils";
-import { OptionSetDialog } from "./option-set-dialog";
 import { useTranslations } from "next-intl";
+import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
+import { OptionSetDialog } from "./dialog";
 
 export const Header = ({ className }: { className?: string }) => {
   const t = useTranslations("OptionSets.header");
@@ -12,8 +12,8 @@ export const Header = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        className,
         "border-b-border flex justify-between gap-10 border-b-2 py-4",
+        className,
       )}
     >
       <h2 className="self-center text-2xl">{t("title")}</h2>

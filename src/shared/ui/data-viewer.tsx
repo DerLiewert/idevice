@@ -5,7 +5,6 @@ import { useSelection } from "../lib/hooks/use-selection";
 import { cn } from "../lib/utils";
 import { toast } from "./toast";
 import { Button } from "./button";
-import { SearchInput } from "./search-input";
 import { DeleteDialog } from "./delete-dialog";
 import { TableColumn, DataTable } from "./data-table";
 import { useTranslations } from "next-intl";
@@ -13,14 +12,13 @@ import { useTranslations } from "next-intl";
 type DataViewerProps<T extends { id: number }> = {
   className?: string;
   tableClassName?: string;
+
   items: T[];
   columns: TableColumn<T>[];
-  getSearchText: (item: T) => string;
-
-  deleteOne: (id: number) => Promise<unknown>;
-  deleteMany: (ids: number[]) => Promise<unknown>;
 
   isActionsDisabled?: (item: T) => boolean;
+  deleteOne: (id: number) => Promise<unknown>;
+  deleteMany: (ids: number[]) => Promise<unknown>;
 
   renderEditDialog: (props: {
     item: T;
@@ -29,8 +27,6 @@ type DataViewerProps<T extends { id: number }> = {
   }) => ReactNode;
 
   texts: {
-    searchPlaceholder: string;
-    emptySearchItems: (search: string) => string;
     emptyItems: string;
     deleteSelectedBtn: string;
     delete: {
@@ -55,7 +51,6 @@ export function DataViewer<T extends { id: number }>({
   tableClassName,
   items,
   columns,
-  getSearchText,
   deleteOne,
   deleteMany,
   renderEditDialog,
@@ -64,18 +59,9 @@ export function DataViewer<T extends { id: number }>({
 }: DataViewerProps<T>) {
   const router = useRouter();
   const t = useTranslations("Common");
-  const [searchValue, setSearchValue] = useState("");
-  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
-  const [deletedId, setDeletedId] = useState<number | null>(null);
   const [editingItem, setEditingItem] = useState<T | null>(null);
-
-  const filtered = searchValue
-    ? items.filter((i) =>
-        getSearchText(i)
-          .toLocaleLowerCase()
-          .includes(searchValue.toLocaleLowerCase()),
-      )
-    : items;
+  const [deletedId, setDeletedId] = useState<number | null>(null);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
 
   const {
     checkedItems,
@@ -83,7 +69,7 @@ export function DataViewer<T extends { id: number }>({
     toggleChecked,
     toggleCheckedAll,
     removeChecked,
-  } = useSelection(filtered);
+  } = useSelection(items);
 
   const isSingle = deletedId !== null;
   const deleteTexts = isSingle ? texts.delete.one : texts.delete.many;
@@ -103,6 +89,7 @@ export function DataViewer<T extends { id: number }>({
         type: "success",
         description: deleteTexts.success,
       });
+
       setOpenDeleteDialog(false);
       router.refresh();
     } catch {
@@ -115,23 +102,13 @@ export function DataViewer<T extends { id: number }>({
 
   return (
     <div className={cn("space-y-4", className)}>
-      <SearchInput
-        value={searchValue}
-        onChange={setSearchValue}
-        placeholder={texts.searchPlaceholder}
-      />
-
       <div className="flex max-h-100 border">
         <DataTable
           className={tableClassName}
           columns={columns}
-          items={filtered}
+          items={items}
           checkedItems={checkedItems}
-          emptyText={
-            items.length === 0
-              ? texts.emptyItems
-              : texts.emptySearchItems(searchValue)
-          }
+          emptyText={texts.emptyItems}
           onCheckedChange={toggleChecked}
           onAllCheckedChange={toggleCheckedAll}
           onEdit={(item) => {
@@ -147,7 +124,7 @@ export function DataViewer<T extends { id: number }>({
 
       <div className="flex flex-wrap items-center justify-end gap-3">
         <p className="text-muted-foreground">
-          {t("dataViewerSelected")}: {visibleChecked.length} / {filtered.length}
+          {t("dataViewer.selected")}: {visibleChecked.length} / {items.length}
         </p>
         <Button
           type="button"

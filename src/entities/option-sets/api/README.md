@@ -21,21 +21,21 @@ Both functions return a JSON object with the same structure.
     "name_uk": "Пам'ять",
     "name_ru": "Память"
   },
-  "fieldErrors": null,
+  "errors": null,
   "error": null
 }
 ```
 
 `data` contains the created or updated record.
 
-### Field Errors
+### Key Errors
 
 ```json
 {
   "data": null,
-  "fieldErrors": [
+  "errors": [
     {
-      "field": "name_en",
+      "key": "name_en",
       "code": "DUPLICATE_VALUE"
     }
   ],
@@ -43,53 +43,71 @@ Both functions return a JSON object with the same structure.
 }
 ```
 
-`fieldErrors` contains an array of errors associated with specific form fields.
+`errors` contains an array of errors associated with specific JSON keys.
 
-Multiple field errors can be returned in a single response.
+Multiple key errors can be returned in a single response.
 
 ### General Errors
 
 ```json
 {
   "data": null,
-  "fieldErrors": null,
+  "errors": null,
   "error": {
     "code": "NOT_FOUND"
   }
 }
 ```
 
-`error` contains an error that is not associated with a specific form field.
+`error` contains an error that is not associated with a specific JSON key.
 
 ## Error Codes
 
-| Code | Description |
-|---|---|
-| `VALIDATION_ERROR` | Invalid input data: missing required fields, empty values, incorrect value types, an empty update object, or unknown fields. |
-| `DUPLICATE_VALUE` | The field value is already used by another record. |
-| `NOT_FOUND` | The record with the specified ID does not exist. Used by `update_option_set`. |
-| `DATABASE_ERROR` | A database/RPC execution error handled by the application. It is not returned directly by these SQL functions. |
+### Key Errors (`errors`)
 
-## Field Errors vs. General Errors
+| Code              | Description                                                            |
+| ----------------- | ---------------------------------------------------------------------- |
+| `REQUIRED`        | A required value is missing, `null`, or an empty string.               |
+| `INVALID_VALUE`   | The value has an incorrect type or does not meet the validation rules. |
+| `DUPLICATE_VALUE` | The value is already used by another record.                           |
 
-- `fieldErrors` — errors related to specific form fields. These can be displayed next to the corresponding inputs.
-- `error` — general operation errors that are not associated with individual fields.
+### General Errors (`error`)
+
+| Code               | Description                                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `VALIDATION_ERROR` | Invalid JSON input, an empty update object, or unknown fields.                                                 |
+| `NOT_FOUND`        | The record with the specified ID does not exist. Used by `update_option_set`.                                  |
+| `DATABASE_ERROR`   | A database/RPC execution error handled by the application. It is not returned directly by these SQL functions. |
+
+## Key Errors vs. General Errors
+
+- `errors` — errors associated with specific JSON keys. These can be mapped to the corresponding form fields.
+- `error` — general operation errors that are not associated with individual keys.
 
 ## Operation-Specific Behavior
 
 ### Create — `create_option_set`
 
+- Accepts a single JSON object through `p_data`.
 - All fields (`name_en`, `name_uk`, `name_ru`) are required.
-- Values must be non-empty strings.
+- Missing fields, `null` values, and empty strings return `REQUIRED`.
+- Values must be strings.
 - Leading and trailing whitespace is removed before saving.
+- Values must be unique, regardless of letter case and leading or trailing whitespace.
 - Duplicate values are checked independently for each field.
+- Unknown fields are not allowed.
 
 ### Update — `update_option_set`
 
+- Accepts the record ID through `p_id` and changes through `p_changes`.
+- `p_changes` must be a non-empty JSON object.
 - Only provided fields are updated.
 - Omitted fields retain their current values.
-- An empty object is not allowed.
 - Provided values must be non-empty strings.
+- `null`, empty strings, and strings containing only whitespace are not allowed.
 - Leading and trailing whitespace is removed before saving.
+- Values must be unique, regardless of letter case and leading or trailing whitespace.
 - Duplicate values are checked only for the fields being updated.
+- Unknown fields are not allowed.
+- The target record is locked using `FOR UPDATE` during the update operation.
 - Returns `NOT_FOUND` if the record with the specified ID does not exist.

@@ -1,21 +1,29 @@
-import { ApiError, ApiFieldError } from "./api-error";
+import { ApiError, ApiKeyError } from "./api-error";
 
 export type ApiResponse<TData> =
   { data: TData; error: null } | { data: null; error: ApiError };
 
-export type ApiFormResponse<TData, TField extends string> =
+export type ApiRpcResponse<TData, TKey extends string = string> =
   | {
       data: TData;
-      fieldErrors: null;
+      errors: null;
+      error: null;
+    }
+  | ApiRpcResponseError<TKey>;
+
+type ApiRpcResponseError<TKey extends string = string> = {
+  data: null;
+} & (
+  | {
+      errors: ApiKeyError<TKey>[];
       error: null;
     }
   | {
-      data: null;
-      fieldErrors: ApiFieldError<TField>[];
-      error: null;
-    }
-  | {
-      data: null;
-      fieldErrors: null;
+      errors: null;
       error: ApiError;
-    };
+    }
+  | {
+      errors: ApiKeyError<TKey>[];
+      error: ApiError;
+    }
+);

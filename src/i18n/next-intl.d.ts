@@ -1,11 +1,13 @@
 import messages from "@/messages/uk.json";
 import { routing } from "./routing";
 
-import optionSets from "@/messages/uk/option-sets.json";
-import common from "@/messages/uk/common.json";
+import optionSets from "@/messages/ru/option-sets.json";
+import options from "@/messages/ru/options.json";
+import common from "@/messages/ru/common.json";
 
 type Messages = {
   OptionSets: typeof optionSets;
+  Options: typeof options;
   Common: typeof common;
 };
 
