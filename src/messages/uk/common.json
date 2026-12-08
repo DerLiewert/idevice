@@ -1,6 +1,6 @@
-
 {
   "locale": {
+    "label": "Мова",
     "en": "АНГЛ",
     "uk": "УКР",
     "ru": "РОС"
@@ -19,5 +19,24 @@
     "confirm": "Підтвердити",
     "cancel": "Скасувати",
     "delete": "Видалити"
+  },
+  "adminPanel": {
+    "title": "Панель адміністратора",
+    "storeManagement": {
+      "label": "Керування магазином",
+      "links": {
+        "overview": "Огляд",
+        "categories": "Категорії",
+        "specifications": "Характеристики",
+        "products": "Товари",
+        "option-sets": "Довідники"
+      }
+    }
+  },
+  "theme": {
+    "label": "Тема",
+    "system": "Системна",
+    "light": "Світла",
+    "dark": "Темна"
   }
 }

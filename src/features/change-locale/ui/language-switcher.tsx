@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import {
@@ -8,17 +8,26 @@ import {
   Select,
   SelectTrigger,
   SelectValue,
-  SelectGroup,
-  SelectLabel,
   SelectItem,
 } from "@/shared/ui/select";
-import { Field } from "@/shared/ui/field";
 import { LangOptions } from "../config/lang-options";
+import { SidebarMenuButton } from "@/shared/ui/sidebar";
 
-export const LanguageSwitcher = () => {
+export type SwitcherVariant = "sidebar" | "compact";
+
+type LanguageSwitcherProps = {
+  variant?: SwitcherVariant;
+};
+
+export function LanguageSwitcher({
+  variant = "compact",
+}: LanguageSwitcherProps) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const t = useTranslations('Common.locale')
+
+  const currentLang = LangOptions.find((lang) => lang.value === locale)!;
 
   const handleChange = (target: (typeof LangOptions)[number] | null) => {
     if (!target) return;
@@ -27,55 +36,67 @@ export const LanguageSwitcher = () => {
 
     if (!nextLocale) return;
 
-    router.replace(pathname, { locale: nextLocale }); //меняет язык, сохраняя страницу
+    router.replace(pathname, { locale: nextLocale });
   };
 
   return (
-    <div className="relative">
-      <Field className="w-fit min-w-20">
-        <Select
-          value={LangOptions.find((lang) => lang.value === locale)}
-          items={LangOptions}
-          onValueChange={handleChange}
+    <Select
+      value={currentLang}
+      items={LangOptions}
+      onValueChange={handleChange}
+    >
+      {variant === "sidebar" ? (
+        <SidebarMenuButton
+          render={<SelectTrigger isArrow />}
+          tooltip={`${t('label')}: ${currentLang.label}`}
         >
-          <SelectTrigger isArrow={false}>
-            <SelectValue>
-              {(item: (typeof LangOptions)[number]) => (
-                <span className="flex items-center gap-2">
-                  <div className="text-muted-foreground hover:bg-primary/5 hover:text-primary dark:hover:bg-primary/5 dark:hover:text-primary flex h-5.5 w-5.5 cursor-pointer items-center justify-center rounded-full border transition">
-                    <Image
-                      src={item.icon}
-                      alt="language"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5 shrink-0 cursor-pointer rounded-full object-cover"
-                    />
-                  </div>
-                  <span>{item.shortLabel}</span>
-                </span>
-              )}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {LangOptions.map((lang) => (
-              <SelectItem key={lang.value} value={lang} isMark={false}>
-                <span className="flex items-center gap-2">
-                  <div className="text-muted-foreground hover:bg-primary/5 hover:text-primary dark:hover:bg-primary/5 dark:hover:text-primary flex h-5.5 w-5.5 cursor-pointer items-center justify-center rounded-full border transition">
-                    <Image
-                      src={lang.icon}
-                      alt="language"
-                      width={20}
-                      height={20}
-                      className="h-5 w-5 shrink-0 cursor-pointer rounded-full object-cover"
-                    />
-                  </div>
-                  <span>{lang.label}</span>
-                </span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
-    </div>
+          <Image
+            src={currentLang.icon}
+            alt={currentLang.label}
+            width={16}
+            height={16}
+            className="size-4 shrink-0 rounded-full object-cover"
+          />
+
+          <span>{currentLang.label}</span>
+        </SidebarMenuButton>
+      ) : (
+        <SelectTrigger isArrow={false} className="w-fit">
+          <SelectValue>
+            {(item: (typeof LangOptions)[number]) => (
+              <span className="flex items-center gap-2">
+                <Image
+                  src={item.icon}
+                  alt={item.label}
+                  width={16}
+                  height={16}
+                  className="size-4 shrink-0 rounded-full object-cover"
+                />
+
+                <span>{item.shortLabel}</span>
+              </span>
+            )}
+          </SelectValue>
+        </SelectTrigger>
+      )}
+
+      <SelectContent>
+        {LangOptions.map((lang) => (
+          <SelectItem key={lang.value} value={lang} isMark={false}>
+            <span className="flex items-center gap-2">
+              <Image
+                src={lang.icon}
+                alt={lang.label}
+                width={16}
+                height={16}
+                className="size-4 rounded-full object-cover"
+              />
+
+              {lang.label}
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
-};
+}

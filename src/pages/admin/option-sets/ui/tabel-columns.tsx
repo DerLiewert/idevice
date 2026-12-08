@@ -1,11 +1,13 @@
-import { OptionSet } from "@/entities/option-sets/model/types";
-import { LocalizedNameField } from "@/shared/types";
-import { TableColumn } from "@/shared/ui/data-table";
 import { Locale } from "next-intl";
+import { OptionSet } from "@/entities/option-sets";
+import { TableColumn } from "@/shared/ui/data-table";
+import { ADMIN_ROUTES } from "@/shared/config/routes";
+import { LocalizedNameField } from "@/shared";
 
 type Translator = (key: LocalizedNameField) => string;
 
-const cellLinkTo = (item: OptionSet): string => `/admin/option-sets/${item.id}`;
+const cellLinkTo = (item: OptionSet): string =>
+  ADMIN_ROUTES.optionSets.options(item.id);
 
 export const getOptionSetColumns = (
   t: Translator,

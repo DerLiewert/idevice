@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getOptionSet } from "@/entities/option-sets";
 import { getOptionsBySet } from "@/entities/options";
-import { OptionsHeader } from "./ui/header";
+import { OptionsHeader } from "./ui/page-header";
 import { OptionsViewer } from "./ui/data-viewer";
 
 export const metadata: Metadata = {

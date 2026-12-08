@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { OptionSet } from "@/entities/option-sets/model/types";
+import { AdminHeader } from "@/shared/ui/admin-page-header";
 import { Button } from "@/shared/ui/button";
-import { cn } from "@/shared/lib/utils";
 import { OptionsDialog } from "./dialog";
 
 type OptionSetDetailsHeaderProps = {
@@ -11,29 +11,22 @@ type OptionSetDetailsHeaderProps = {
   item: OptionSet;
   className?: string;
 };
-
 export const OptionsHeader = ({
   optionSetId,
   item,
   className,
 }: OptionSetDetailsHeaderProps) => {
   const locale = useLocale();
-  const t = useTranslations("Options");
+  const t = useTranslations("Options.header");
   const [open, setOpen] = useState(false);
 
   return (
-    <div
-      className={cn(
-        className,
-        "border-b-border flex justify-between gap-10 border-b-2 py-4",
-      )}
-    >
-      <h2 className="self-center text-2xl">
-        {t('header.title')} / {item[`name_${locale}`]}
-      </h2>
-      <div>
-        <Button onClick={() => setOpen(true)}>{t("header.add")}</Button>
-      </div>
+    <>
+      <AdminHeader
+        title={`${t("title")} / ${item[`name_${locale}`]}`}
+        className={className}
+        actions={<Button onClick={() => setOpen(true)}>{t("add")}</Button>}
+      />
 
       <OptionsDialog
         isOpen={open}
@@ -41,6 +34,6 @@ export const OptionsHeader = ({
         onSuccess={() => setOpen(false)}
         onClose={() => setOpen(false)}
       />
-    </div>
+    </>
   );
 };

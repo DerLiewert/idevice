@@ -31,12 +31,8 @@ import {
 } from "@/shared/ui/field";
 import { toast } from "@/shared/ui/toast";
 import { ColorPicker } from "@/shared/ui/color-picker/color-picker";
-
-const fields = [
-  { name: "name_en", locale: "en" },
-  { name: "name_uk", locale: "uk" },
-  { name: "name_ru", locale: "ru" },
-] as const;
+import { LOCALIZED_NAME_FIELDS } from "@/shared/constants";
+import { typedEntries } from "@/shared/lib";
 
 type OptionsFormProps = {
   optionSetId: number;
@@ -59,9 +55,8 @@ export const OptionsForm = ({
 
   const t = useTranslations("Options");
   const OptionsSchema = useOptionsSchema(optionSetId);
-  // const OptionsSchema = useOptionsSchema();
 
-  const { control, handleSubmit, reset, setError, setValue, getValues } =
+  const { control, handleSubmit, reset, setError, getValues } =
     useForm<OptionsFormInput, unknown, OptionsFormData>({
       resolver: zodResolver(OptionsSchema),
       defaultValues: (isEdit && mode.defaultValues) || {
@@ -132,7 +127,7 @@ export const OptionsForm = ({
           </div>
 
           <FieldGroup>
-            {fields.map(({ name, locale }) => (
+            {typedEntries(LOCALIZED_NAME_FIELDS).map(([name, locale]) => (
               <Controller
                 key={name}
                 name={name}

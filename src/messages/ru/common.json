@@ -1,5 +1,6 @@
 {
   "locale": {
+    "label": "Язык",
     "en": "АНГЛ",
     "uk": "УКР",
     "ru": "РУС"
@@ -18,5 +19,24 @@
     "confirm": "Подтвердить",
     "cancel": "Отменить",
     "delete": "Удалить"
+  },
+  "adminPanel": {
+    "title": "Админ-панель",
+    "storeManagement": {
+      "label": "Управление магазином",
+      "links": {
+        "overview": "Обзор",
+        "categories": "Категории",
+        "specifications": "Характеристики",
+        "products": "Товары",
+        "option-sets": "Справочники"
+      }
+    }
+  },
+  "theme": {
+    "label": "Тема",
+    "system": "Системная",
+    "light": "Светлая",
+    "dark": "Темная"
   }
 }

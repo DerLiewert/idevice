@@ -1,6 +1,6 @@
-
 {
   "locale": {
+    "label": "Language",
     "en": "ENG",
     "uk": "UKR",
     "ru": "RUS"
@@ -19,5 +19,25 @@
     "confirm": "Confirm",
     "cancel": "Cancel",
     "delete": "Delete"
+  },
+
+  "adminPanel": {
+    "title": "Admin Panel",
+    "storeManagement": {
+      "label": "Store Management",
+      "links": {
+        "overview": "Overview",
+        "categories": "Categories",
+        "specifications": "Specifications",
+        "products": "Products",
+        "option-sets": "Option Sets"
+      }
+    }
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
   }
 }

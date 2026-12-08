@@ -1,2 +1,1 @@
-export * from './localized-name'
-export * from './form-mode'
+export * from "./form-mode";

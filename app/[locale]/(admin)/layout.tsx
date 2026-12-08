@@ -1,4 +1,9 @@
-import { AdminHeader } from "@/widgets/admin-header";
+import {
+  SidebarInset,
+  SidebarProvider,
+} from "@/shared/ui/sidebar";
+
+import { AdminSidebar } from "@/widgets/admin-sidebar";
 
 export default function AdminLayout({
   children,
@@ -6,12 +11,15 @@ export default function AdminLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
-      <div className="container">
-        <AdminHeader />
-      </div>
 
-      <main className="flex-auto">{children}</main>
-    </>
+    <SidebarProvider>
+      <AdminSidebar />
+
+      <SidebarInset>
+        <main className="min-w-0 flex-1">
+          {children}
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

@@ -1,6 +1,6 @@
 import { Option } from "@/entities/options/model/types";
 import { TableColumn } from "@/shared/ui/data-table";
-import { LocalizedNameField } from "@/shared/types";
+import { LocalizedNameField } from "@/shared";
 
 type Translator = (key: LocalizedNameField) => string;
 
@@ -32,7 +32,7 @@ export const getOptionsColumns = (t: Translator): TableColumn<Option>[] => [
       item.hex ? (
         <p className="flex items-center gap-2">
           <span
-            className="size-4 rounded-sm border shrink-0"
+            className="size-4 shrink-0 rounded-sm border"
             style={{ backgroundColor: item.hex }}
           />
           {item.hex}
