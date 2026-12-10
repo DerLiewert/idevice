@@ -1,4 +1,5 @@
 export * from './api'
 export * from './lib'
 export * from './constants'
+export * from './config'
 export * from './types'

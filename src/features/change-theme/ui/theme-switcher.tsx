@@ -8,9 +8,8 @@ import {
 } from "@/shared/ui/select";
 import { SidebarMenuButton } from "@/shared/ui/sidebar";
 import { useTheme } from "@teispace/next-themes";
-import { SunMoon } from "lucide-react";
 
-import { ThemeOptions } from "../model/options";
+import { themeOptions } from "../model/options";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
@@ -33,7 +32,7 @@ export function ThemeSwitcher({ variant = "compact" }: ThemeSwitcherProps) {
   // if (!mounted) return <>Skeleton</>;
 
   const currentTheme =
-    ThemeOptions.find((item) => item.value === theme) ?? ThemeOptions[2];
+    themeOptions.find((item) => item.value === theme) ?? themeOptions[2];
 
   const CurrentIcon = currentTheme.icon;
 
@@ -61,7 +60,7 @@ export function ThemeSwitcher({ variant = "compact" }: ThemeSwitcherProps) {
       )}
 
       <SelectContent>
-        {ThemeOptions.map((item) => {
+        {themeOptions.map((item) => {
           const Icon = item.icon;
 
           return (

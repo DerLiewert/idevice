@@ -63,7 +63,7 @@ export function AdminSidebar() {
           </SidebarGroupLabel>
 
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="gap-y-0.5">
               {storeManagementLinks.map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton

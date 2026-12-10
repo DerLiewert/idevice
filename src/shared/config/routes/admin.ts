@@ -5,4 +5,9 @@ export const ADMIN_ROUTES = {
     list: "/admin/option-sets",
     options: (id: number) => `/admin/option-sets/${id}`,
   },
+
+  categories: {
+    list: "/admin/categories",
+    specifications: (id: number) => `/admin/categories/${id}`,
+  },
 };

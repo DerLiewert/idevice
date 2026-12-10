@@ -26,12 +26,8 @@ import {
   FieldLabel,
 } from "@/shared/ui/field";
 import { toast } from "@/shared/ui/toast";
-
-const fields = [
-  { name: "name_en", locale: "en" },
-  { name: "name_uk", locale: "uk" },
-  { name: "name_ru", locale: "ru" },
-] as const;
+import { LOCALIZED_NAME_FIELDS } from "@/shared/constants";
+import { typedEntries } from "@/shared/lib";
 
 type OptionSetFormProps = {
   className?: string;
@@ -115,30 +111,33 @@ export const OptionSetForm = ({
       <FieldSet className="mb-5">
         <div className="mb-2">
           <p className="text-sm font-medium">{formTranslate("name.title")}</p>
-          <FieldDescription>{formTranslate("name.description")}</FieldDescription>
+          <FieldDescription>
+            {formTranslate("name.description")}
+          </FieldDescription>
         </div>
 
         <FieldGroup>
-          {fields.map(({ name, locale }) => (
+          {typedEntries(LOCALIZED_NAME_FIELDS).map(([name, locale]) => (
             <Controller
               key={name}
               name={name}
               control={control}
               render={({ field, fieldState }) => (
-                <Field className="grid grid-cols-[40px_1fr]">
-                  <FieldLabel className="uppercase">
+                <Field className="grid grid-cols-[32px_1fr]">
+                  <FieldLabel className="text-[12px] uppercase">
                     {formTranslate(`name.labels.${locale}`)}
                   </FieldLabel>
+
                   <Input
                     type="text"
                     {...field}
                     aria-invalid={fieldState.invalid}
-                    onChange={field.onChange}
                   />
+
                   {fieldState.invalid && (
                     <FieldError
                       errors={[fieldState.error]}
-                      className="col-start-2 basis-full"
+                      className="col-start-2"
                     />
                   )}
                 </Field>

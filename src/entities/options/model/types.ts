@@ -20,3 +20,4 @@ export type OptionsBySetGetResponse = ApiResponse<Option[]>;
 
 export type OptionsCreateResponse = ApiRpcResponse<Option, OptionsFormField>;
 export type OptionsUpdateResponse = ApiRpcResponse<Option, OptionsFormField>;
+
